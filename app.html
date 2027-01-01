@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول الورديات</title>
+<style>
+:root{--ink:#241b2a;--mut:#6d5f78;--line:#e6ddef;--bg:#f7f4fa;--card:#fff;--brand:#5a2f6b;--brand2:#8a5bb0;--ok:#2f6b45;--warn:#b4462f;--amber:#9a6b12}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic",Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header.top{background:var(--brand);color:#fff;padding:12px 14px;border-radius:0 0 16px 16px}
+header.top .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px}
+.pill{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font:inherit;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;overflow-x:auto}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:14px 0 8px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi .n{font-size:19px;font-weight:800}
+.kpi .l{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:700;font-size:12.5px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer}
+button.btn.alt{background:#f2e9e0;color:var(--ink)}
+button.btn.sm{padding:5px 10px;font-size:12.5px}
+button.btn.danger{background:#fdecea;color:var(--warn)}
+button.btn.ok{background:#e7f2ea;color:var(--ok)}
+button.btn.wa{background:#25d366;color:#08331f}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.b-ok{background:#e7f2ea;color:var(--ok)}
+.b-warn{background:#fdf3e2;color:var(--amber)}
+.b-bad{background:#fdecea;color:var(--warn)}
+.hide{display:none!important}
+.mut{color:var(--mut);font-size:12.5px}
+.diff-bad{color:var(--warn);font-weight:800}
+.sh{border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px}
+.sh-top{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.sh-top b{font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{background:#f1e8f7;border-radius:999px;padding:3px 10px;font-size:12.5px;color:#4a3a30}
+.chip.ok{background:#e7f2ea;color:var(--ok);font-weight:700}
+.chip.warn{background:#fdf3e2;color:var(--amber);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin:10px 0 22px}
+.bars div{flex:1;background:var(--brand2);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.bars span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 8px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}table{font-size:12px}th,td{white-space:normal;padding:6px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <span class="brand" id="brandTop">المحل</span>
+  <span class="pill" id="todayPill">—</span>
+  <span style="flex:1"></span>
+  <button class="btn sm alt" id="whoBtn">دخول</button>
+</div></header>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">النهاردة</button>
+    <button data-tab="week">الأسبوع</button>
+    <button data-tab="staff">الموظفين</button>
+    <button data-tab="stats">التقارير</button>
+    <button data-tab="settings">الإعدادات</button>
+  </div>
+  <div id="viewHome"></div>
+  <div id="viewWeek" class="hide"></div>
+  <div id="viewStaff" class="hide"></div>
+  <div id="viewStats" class="hide"></div>
+  <div id="viewSettings" class="hide"></div>
+  <div class="foot">جدول الورديات — البيانات على جهازك</div>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='roster.v1';
+var SHIFTS={morning:{n:'صباح',from:'8',to:'4'},evening:{n:'مساء',from:'4',to:'12'},night:{n:'ليل',from:'12',to:'8'}};
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var S={brand:{name:'المحل'},staff:[],plan:[],users:[{name:'المدير',role:'owner',pin:'1234'}],session:null};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function q(s){return document.querySelector(s)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pad(n){return n<10?'0'+n:''+n}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return dkey(new Date())}
+function arDate(d){return d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}
+function num(x){var v=Number(x);return isFinite(v)?v:0}
+function addDays(k,n){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return dkey(d)}
+function dayName(k){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return DAYS[d.getDay()]}
+
+/* ---------- منطق ---------- */
+function staffById(id){for(var i=0;i<S.staff.length;i++)if(S.staff[i].id===id)return S.staff[i];return null}
+function addStaff(o){
+  o=o||{};
+  if(!o.name||!String(o.name).trim())return {ok:false,msg:'اسم الموظف مطلوب.'};
+  var phone=String(o.phone||'').replace(/[^0-9]/g,'');
+  if(phone&&phone.length<10)return {ok:false,msg:'رقم التليفون مش كامل.'};
+  var max=num(o.maxDays);
+  if(max&&(max<1||max>7))return {ok:false,msg:'أيام العمل في الأسبوع لازم تكون من 1 لـ 7.'};
+  var s={id:'s'+Date.now()+Math.floor(Math.random()*1000),name:String(o.name).trim(),role:String(o.role||'').trim(),phone:phone,maxDays:max||0};
+  S.staff.push(s);persist();return {ok:true,id:s.id};
+}
+function delStaff(id){
+  var used=S.plan.some(function(p){return p.staffId===id});
+  if(used)return {ok:false,msg:'الموظف عليه ورديات في الجدول — مبيتمسحش.'};
+  S.staff=S.staff.filter(function(s){return s.id!==id});persist();return {ok:true};
+}
+function assign(date,shift,staffId){
+  if(!SHIFTS[shift])return {ok:false,msg:'الوردية مش معروفة.'};
+  var st=staffById(staffId);
+  if(!st)return {ok:false,msg:'اختار موظف من القايمة.'};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return {ok:false,msg:'التاريخ مش صح.'};
+  var exists=S.plan.some(function(p){return p.date===date&&p.shift===shift&&p.staffId===staffId});
+  if(exists)return {ok:false,msg:'الموظف ده متسجل في الوردية دي بالفعل.'};
+  var sameDay=S.plan.some(function(p){return p.date===date&&p.staffId===staffId});
+  if(sameDay)return {ok:false,msg:'الموظف عنده وردية تانية في نفس اليوم.'};
+  var p={id:'p'+Date.now()+Math.floor(Math.random()*1000),date:date,shift:shift,staffId:staffId};
+  S.plan.push(p);persist();return {ok:true,id:p.id};
+}
+function unassign(id){
+  var had=S.plan.some(function(p){return p.id===id});
+  if(!had)return {ok:false,msg:'الوردية مش موجودة.'};
+  S.plan=S.plan.filter(function(p){return p.id!==id});persist();return {ok:true};
+}
+function planOf(date){return S.plan.filter(function(p){return p.date===date})}
+function shiftList(date,shift){return S.plan.filter(function(p){return p.date===date&&p.shift===shift})}
+function staffShifts(staffId,from,to){
+  return S.plan.filter(function(p){return p.staffId===staffId&&p.date>=from&&p.date<=to}).sort(function(a,b){return a.date.localeCompare(b.date)});
+}
+function weekDates(start){
+  var out=[];for(var i=0;i<7;i++)out.push(addDays(start,i));return out;
+}
+function weekStart(){
+  var p=today().split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return addDays(dkey(d),-d.getDay());
+}
+function coverageIssues(start){
+  var out=[];
+  weekDates(start||weekStart()).forEach(function(d){
+    Object.keys(SHIFTS).forEach(function(k){
+      var n=shiftList(d,k).length;
+      if(n===0)out.push({date:d,shift:k,n:0});
+    });
+  });
+  return out;
+}
+function overLimit(start){
+  var out=[];
+  var dates=weekDates(start||weekStart());
+  S.staff.forEach(function(st){
+    if(!num(st.maxDays))return;
+    var n=dates.filter(function(d){return S.plan.some(function(p){return p.date===d&&p.staffId===st.id})}).length;
+    if(n>num(st.maxDays))out.push({staff:st,n:n,max:num(st.maxDays)});
+  });
+  return out;
+}
+function msgForWeek(start){
+  start=start||weekStart();
+  var name=S.brand.name||'المحل';
+  var lines=['جدول الورديات — '+name,'من '+start+' لـ '+addDays(start,6),''];
+  weekDates(start).forEach(function(d){
+    var parts=[];
+    Object.keys(SHIFTS).forEach(function(k){
+      var list=shiftList(d,k).map(function(p){var s=staffById(p.staffId);return s?s.name:''}).filter(Boolean);
+      if(list.length)parts.push(SHIFTS[k].n+': '+list.join('، '));
+    });
+    lines.push(dayName(d)+' '+d.slice(8)+'/'+d.slice(5,7)+' — '+(parts.length?parts.join(' | '):'مفيش حد'));
+  });
+  return lines.join('\n');
+}
+
+/* ---------- واجهة ---------- */
+function renderTop(){
+  q('#brandTop').textContent=S.brand.name||'المحل';
+  q('#todayPill').textContent=arDate(new Date());
+  q('#whoBtn').textContent=S.session?S.session.name:'دخول';
+}
+function setTab(t){
+  ['home','week','staff','stats','settings'].forEach(function(x){
+    var v=q('#view'+x.charAt(0).toUpperCase()+x.slice(1));
+    if(v)v.classList.toggle('hide',x!==t);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t)});
+  if(t==='home')renderHome();
+  if(t==='week')renderWeek();
+  if(t==='staff')renderStaff();
+  if(t==='stats')renderStats();
+  if(t==='settings')renderSettings();
+}
+function kpi(n,l){var d=el('div','kpi');d.appendChild(el('div','n',n));d.appendChild(el('div','l',l));return d}
+function renderHome(){
+  var v=q('#viewHome');v.innerHTML='';
+  var d=today();
+  var k=el('div','kpis');
+  k.appendChild(kpi(String(planOf(d).length),'ورديات النهاردة'));
+  k.appendChild(kpi(String(S.staff.length),'موظفين'));
+  k.appendChild(kpi(String(coverageIssues().length),'ورديات فاضية الأسبوع'));
+  k.appendChild(kpi(String(overLimit().length),'تعدّوا حد الأيام'));
+  v.appendChild(k);
+  var c=el('div','card');
+  c.appendChild(el('h2',null,'ورديات النهاردة — '+dayName(d)));
+  var any=false;
+  Object.keys(SHIFTS).forEach(function(sk){
+    var list=shiftList(d,sk);
+    var box=el('div','sh');
+    var top=el('div','sh-top');
+    top.appendChild(el('b',null,SHIFTS[sk].n));
+    top.appendChild(el('span','mut','· '+SHIFTS[sk].from+' — '+SHIFTS[sk].to));
+    var sp=el('span');sp.style.flex='1';top.appendChild(sp);
+    top.appendChild(el('span',list.length?'badge b-ok':'badge b-warn',list.length?String(list.length):'فاضية'));
+    box.appendChild(top);
+    var ch=el('div','chips');
+    if(list.length){
+      any=true;
+      list.forEach(function(p){
+        var st=staffById(p.staffId);
+        var b=el('button','btn sm alt',(st?st.name:'—')+' ✕');
+        b.onclick=function(){unassign(p.id);renderHome()};
+        ch.appendChild(b);
+      });
+    }else ch.appendChild(el('span','chip warn','محتاج حد'));
+    box.appendChild(ch);
+    c.appendChild(box);
+  });
+  v.appendChild(c);
+  var m=el('div','card');
+  m.appendChild(el('h2',null,'زوّد وردية'));
+  if(!S.staff.length){m.appendChild(el('p','mut','ضيف موظفين الأول من تاب «الموظفين».'))}
+  else{
+    var f=el('div');
+    f.innerHTML='<div class="grid3"><div><label>التاريخ</label><input id="aDate" type="date" value="'+d+'"></div><div><label>الوردية</label><select id="aShift">'+Object.keys(SHIFTS).map(function(k){return '<option value="'+k+'">'+SHIFTS[k].n+' ('+SHIFTS[k].from+'—'+SHIFTS[k].to+')</option>'}).join('')+'</select></div><div><label>الموظف</label><select id="aStaff">'+S.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>'}).join('')+'</select></div></div>'+
+    '<div style="margin-top:12px"><button class="btn" id="aSave">حطّه في الوردية</button></div><p class="mut" id="aMsg"></p>';
+    m.appendChild(f);
+    q('#aSave')&&0;
+  }
+  v.appendChild(m);
+  var btn=document.getElementById('aSave');
+  if(btn)btn.onclick=function(){
+    var r=assign(q('#aDate').value,q('#aShift').value,q('#aStaff').value);
+    var msg=document.getElementById('aMsg');
+    if(!r.ok){msg.textContent=r.msg;msg.style.color='#b4462f';return}
+    msg.textContent='اتسجل في الوردية.';msg.style.color='#2f6b45';
+    renderHome();
+  };
+}
+function renderWeek(){
+  var v=q('#viewWeek');v.innerHTML='';
+  var start=q('#wStart')?q('#wStart').value:weekStart();
+  var c=el('div','card');
+  var head=el('div');
+  head.innerHTML='<h2>الأسبوع</h2><div class="grid2"><div><label>بداية الأسبوع</label><input id="wStart" type="date" value="'+start+'"></div><div><label>&nbsp;</label><button class="btn alt" id="wNow">أسبوع النهاردة</button></div></div>';
+  c.appendChild(head);
+  var tb=el('table');
+  var th=el('tr');
+  th.appendChild(el('th',null,'اليوم'));
+  Object.keys(SHIFTS).forEach(function(k){th.appendChild(el('th',null,SHIFTS[k].n))});
+  tb.appendChild(th);
+  weekDates(start).forEach(function(d){
+    var tr=el('tr');
+    var td0=el('td',null,dayName(d)+' '+d.slice(8));
+    tr.appendChild(td0);
+    Object.keys(SHIFTS).forEach(function(k){
+      var list=shiftList(d,k).map(function(p){var s=staffById(p.staffId);return s?s.name:'—'});
+      tr.appendChild(el('td',null,list.length?list.join(' · '):'—'));
+    });
+    tb.appendChild(tr);
+  });
+  c.appendChild(tb);
+  var w=el('button','btn wa','ابعت الجدول واتساب');
+  w.onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(msgForWeek(start)),'_blank')};
+  c.appendChild(w);
+  v.appendChild(c);
+  document.getElementById('wStart').onchange=function(){setTab('week')};
+  document.getElementById('wNow').onclick=function(){renderWeek()};
+}
+function renderStaff(){
+  var v=q('#viewStaff');v.innerHTML='';
+  var c=el('div','card');
+  c.innerHTML='<h2>الموظفين</h2><div class="grid2"><div><label>الاسم</label><input id="sName" placeholder="مثال: محمد"></div><div><label>الدور</label><input id="sRole" placeholder="بارista / كاشير"></div></div>'+
+  '<div class="grid2"><div><label>التليفون</label><input id="sPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div><div><label>أيام العمل في الأسبوع</label><input id="sMax" inputmode="numeric" placeholder="5"></div></div>'+
+  '<div style="margin-top:10px"><button class="btn" id="sAdd">ضيف موظف</button></div><p class="mut" id="sMsg"></p>';
+  if(S.staff.length){
+    var tb=el('table');var th=el('tr');['الموظف','الدور','أيام الأسبوع','ورديات الأسبوع',''].forEach(function(x){th.appendChild(el('th',null,x))});tb.appendChild(th);
+    var st=weekStart(),en=addDays(st,6);
+    S.staff.forEach(function(s){
+      var n=staffShifts(s.id,st,en).length;
+      var tr=el('tr');
+      tr.appendChild(el('td',null,s.name));
+      tr.appendChild(el('td',null,s.role||'—'));
+      tr.appendChild(el('td',null,num(s.maxDays)?String(s.maxDays):'—'));
+      var td2=el('td');
+      td2.appendChild(el('span',num(s.maxDays)&&n>num(s.maxDays)?'diff-bad':'',String(n)));
+      tr.appendChild(td2);
+      var td=el('td');var b=el('button','btn sm danger','حذف');
+      b.onclick=function(){var r=delStaff(s.id);if(!r.ok){q('#sMsg').textContent=r.msg;q('#sMsg').style.color='#b4462f';return}renderStaff()};
+      td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);
+    });
+    c.appendChild(tb);
+  }else c.appendChild(el('p','mut','مفيش موظفين لسه.'));
+  v.appendChild(c);
+  document.getElementById('sAdd').onclick=function(){
+    var r=addStaff({name:q('#sName').value,role:q('#sRole').value,phone:q('#sPhone').value,maxDays:q('#sMax').value});
+    if(!r.ok){q('#sMsg').textContent=r.msg;q('#sMsg').style.color='#b4462f';return}
+    renderStaff();
+  };
+}
+function renderStats(){
+  var v=q('#viewStats');v.innerHTML='';
+  var c=el('div','card');
+  c.appendChild(el('h2',null,'تغطية الأسبوع'));
+  var issues=coverageIssues();
+  if(!issues.length)c.appendChild(el('p',null,'كل الورديات مغطّاة الأسبوع ده.'));
+  else{
+    var tb=el('table');var th=el('tr');['اليوم','الوردية','الحالة'].forEach(function(x){th.appendChild(el('th',null,x))});tb.appendChild(th);
+    issues.forEach(function(i){
+      var tr=el('tr');tr.appendChild(el('td',null,dayName(i.date)+' '+i.date.slice(8)));tr.appendChild(el('td',null,SHIFTS[i.shift].n));tr.appendChild(el('td',null,'فاضية'));tb.appendChild(tr);
+    });
+    c.appendChild(tb);
+  }
+  v.appendChild(c);
+  var c2=el('div','card');
+  c2.appendChild(el('h2',null,'توزيع الورديات'));
+  var tb2=el('table');var th2=el('tr');['الموظف','ورديات','حد الأيام','الحالة'].forEach(function(x){th2.appendChild(el('th',null,x))});tb2.appendChild(th2);
+  var st=weekStart(),en=addDays(st,6);
+  S.staff.forEach(function(s){
+    var n=staffShifts(s.id,st,en).length;
+    var over=num(s.maxDays)&&n>num(s.maxDays);
+    var tr=el('tr');
+    tr.appendChild(el('td',null,s.name));
+    tr.appendChild(el('td',null,String(n)));
+    tr.appendChild(el('td',null,num(s.maxDays)?String(s.maxDays):'—'));
+    var td=el('td');td.appendChild(el('span',over?'diff-bad':'',over?'زود':'تمام'));tr.appendChild(td);
+    tb2.appendChild(tr);
+  });
+  if(!S.staff.length)c2.appendChild(el('p','mut','مفيش موظفين.'));
+  else c2.appendChild(tb2);
+  v.appendChild(c2);
+}
+function renderSettings(){
+  var v=q('#viewSettings');v.innerHTML='';
+  var c=el('div','card');
+  c.innerHTML='<h2>الإعدادات</h2><label>اسم المكان</label><input id="xName" value="'+(S.brand.name||'')+'"><div style="margin-top:10px"><button class="btn" id="xSave">حفظ</button></div><p class="mut" id="xMsg"></p>';
+  v.appendChild(c);
+  var c2=el('div','card');
+  c2.innerHTML='<h2>نسخة احتياطية</h2>';
+  var b1=el('button','btn alt','نزّل نسخة (JSON)');
+  b1.onclick=function(){
+    var blob=new Blob([JSON.stringify({brand:S.brand,staff:S.staff,plan:S.plan},null,1)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='roster-backup-'+today()+'.json';a.click();
+  };
+  var b2=el('button','btn alt','تصدير الورديات (CSV)');
+  b2.style.marginRight='8px';
+  b2.onclick=function(){
+    var lines=['date,day,shift,staff'];
+    S.plan.forEach(function(p){var s=staffById(p.staffId);lines.push([p.date,dayName(p.date),SHIFTS[p.shift].n,'"'+String(s?s.name:'')+'"'].join(','))});
+    var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='roster-week-'+today()+'.csv';a.click();
+  };
+  c2.appendChild(b1);c2.appendChild(b2);
+  v.appendChild(c2);
+  document.getElementById('xSave').onclick=function(){S.brand.name=document.getElementById('xName').value.trim()||'المحل';persist();renderTop();document.getElementById('xMsg').textContent='اتحفظ.'};
+}
+function openLogin(){
+  var pin=prompt('ادخل الرقم السري (1234 أول مرة)');
+  if(pin==null)return;
+  var u=S.users.filter(function(x){return x.pin===String(pin)})[0];
+  if(!u){alert('الرقم غلط.');return}
+  S.session={name:u.name,role:u.role};persist();renderTop();
+}
+load();
+document.addEventListener('DOMContentLoaded',function(){
+  renderTop();
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
+  document.getElementById('whoBtn').onclick=openLogin;
+  setTab('home');
+});
+window.RST={S:S,SHIFTS:SHIFTS,DAYS:DAYS,addStaff:addStaff,delStaff:delStaff,assign:assign,unassign:unassign,planOf:planOf,shiftList:shiftList,staffShifts:staffShifts,weekDates:weekDates,weekStart:weekStart,coverageIssues:coverageIssues,overLimit:overLimit,msgForWeek:msgForWeek,staffById:staffById,addDays:addDays,dayName:dayName,save:persist,setTab:setTab};
+})();
+</script>
+<script src="license-lite.js"></script>
+<script>Lic.init({product:'roster',trialDays:7});</script>
+</body>
+</html>
